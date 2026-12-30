@@ -135,9 +135,13 @@ function Lesson({ topic, promise }: { topic: Topic; promise: Promise<LessonDefin
           )}
         </header>
 
-        {lesson.sections.map((s) => (
+        {lesson.sections.map((s, i) => (
           <InspectorContext key={s.id} value={storeOf(s.id)}>
-            <Section section={s} onVisible={onSectionVisible}>
+            <Section
+              section={s}
+              repeated={lesson.sections.slice(0, i).some((x) => x.labId === s.labId)}
+              onVisible={onSectionVisible}
+            >
               {s.labId && !wide && (
                 <details className="rounded-xl border border-line px-4 py-2">
                   <summary className="min-h-9 py-1.5 font-semibold">
@@ -234,14 +238,18 @@ const TopicLinks = ({ title, topics: list }: { title: string; topics: Topic[] })
 
 function Section({
   section: s,
+  repeated,
   onVisible,
   children,
 }: {
   section: LessonSection;
+  /** The lab already appeared earlier in the lesson, so it starts closed to keep the page readable. */
+  repeated: boolean;
   onVisible: (s: LessonSection) => void;
   children?: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
+  const [showLab, setShowLab] = useState(!repeated);
   useEffect(() => {
     if (!ref.current || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([e]) => e?.isIntersecting && onVisible(s), {
@@ -261,7 +269,12 @@ function Section({
           <EquationBlock equation={e} />
         </div>
       ))}
-      {s.labId && (
+      {s.labId && !showLab && (
+        <Button size="md" onClick={() => setShowLab(true)}>
+          Open the lab set up for this step
+        </Button>
+      )}
+      {s.labId && showLab && (
         <Suspense fallback={<Loading label="Loading the lab" />}>
           <LabHost labId={s.labId} initial={s.labConfig} />
         </Suspense>

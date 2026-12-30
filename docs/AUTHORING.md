@@ -87,6 +87,8 @@ drop shadows, cards inside cards, numbered markers on things that are not sequen
   No hype, no "simply" or "just", no rhetorical questions as headings.
 - At least one lab, one `tryThis` whose result you have actually checked, and two or three `checks`.
   Choice options should be similar in length, with the right answer not always in the same place.
+- The same lab can appear in several sections with different `labConfig`. The first is open; later ones
+  start closed behind a button. Prefer two or three uses at most.
 - Architecture and research lessons need `references` (primary sources, each saying what it supports) and
   `lastReviewed`.
 - `Prose` supports only the markup described in `src/components/ui/Prose.tsx`. Escape backslashes.
@@ -98,4 +100,11 @@ drop shadows, cards inside cards, numbered markers on things that are not sequen
 ```bash
 npx prettier --write <your files>
 npm run typecheck && npm run lint && npm test
+```
+
+To look at your work, start a dev server on your own port and capture both themes, wide and narrow:
+
+```bash
+npx vite --port 5201 --strictPort --bypass-lock
+node scripts/screenshot.cjs http://localhost:5201 /tmp/shot dark 1440 1000 1 /learn/vectors
 ```

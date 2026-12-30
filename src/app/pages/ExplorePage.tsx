@@ -31,7 +31,7 @@ export function ExplorePage() {
   return (
     <Page>
       <PageHeader title="Explore">
-        <p>Every topic on the site, from the dot product to selective state-space models.</p>
+        <p>Every topic on the site, with what to know first.</p>
       </PageHeader>
       <form
         role="search"

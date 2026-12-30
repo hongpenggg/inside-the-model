@@ -7,6 +7,16 @@ export const paths: LearningPath[] = [
     summary: 'The linear algebra, calculus and probability that every later topic uses.',
     outcome: 'You can read a layer’s equation, check its shapes and say what each operation does.',
     assumes: 'high-school algebra.',
-    topics: ['vectors'],
+    topics: [
+      'vectors',
+      'matrices',
+      'matrix-multiplication',
+      'tensors',
+      'broadcasting',
+      'derivatives',
+      'gradients',
+      'chain-rule',
+      'softmax',
+    ],
   },
 ];

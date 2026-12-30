@@ -3,7 +3,7 @@
 Source: the product brief. Decisions made with the owner on 2026-12-30: "colour is meaning" visual
 direction, one review checkpoint after Phase 1, deployment on Vercel.
 
-**Status: Phase 1 in progress.**
+**Status: Phase 1 complete, at the owner review checkpoint. Next: Phase 2.**
 
 ## Decisions and deviations
 
@@ -25,9 +25,9 @@ direction, one review checkpoint after Phase 1, deployment on Vercel.
 ## Phase 1: learning system and mathematical foundations
 
 - [x] Lesson layout, equation, tensor, code and details inspector, playback, saved experiments
-- [ ] A1 vectors, A2 matrices and transformations, A3 matrix multiplication
-- [ ] A4 derivatives, A5 softmax, A6 tensors
-- [ ] Concepts and prerequisites
+- [x] A1 vectors, A2 matrices and transformations, A3 matrix multiplication
+- [x] A4 derivatives, A5 softmax, A6 tensors
+- [x] Concepts and prerequisites
 - [ ] **Checkpoint: owner review**
 
 ## Phase 2: neural networks, losses, optimization

@@ -79,7 +79,9 @@ describe('pages', () => {
     await user.type(await screen.findByLabelText('Search topics'), 'zzzz');
     expect(await screen.findByText('No topics match these filters.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Clear search and filters' }));
-    expect(await screen.findByRole('link', { name: 'Vectors and geometry' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Vectors and geometry' }),
+    ).toBeInTheDocument();
   });
 
   it('checks an answer and remembers completion', async () => {

@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { cx } from '@/lib/format';
 import { Tex } from './Math';
+import { ScrollX } from './ScrollX';
 
 const INLINE = /(\$[^$]+\$|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
 
@@ -46,9 +47,9 @@ export function Prose({ children, className }: { children: string; className?: s
         const lines = block.split('\n').map((l) => l.trim());
         if (block.startsWith('$$'))
           return (
-            <div key={i} className="overflow-x-auto py-1">
+            <ScrollX key={i} label="Equation" className="py-1">
               <Tex display>{block.replace(/^\$\$|\$\$$/g, '').trim()}</Tex>
-            </div>
+            </ScrollX>
           );
         if (block.startsWith('### '))
           return (

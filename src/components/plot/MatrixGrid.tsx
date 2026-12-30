@@ -107,7 +107,11 @@ export function MatrixGrid({
                         min={min}
                         max={max}
                         onChange={(x) => onEdit(i, j, x)}
-                        className={cx('w-16', cell, 'px-0')}
+                        // The input sets the height; a highlighted cell gets a solid frame around it.
+                        className={cx(
+                          'w-16 rounded-lg p-0.5',
+                          (highlight?.(i, j) || isSelected) && 'bg-line-strong',
+                        )}
                       />
                     ) : onSelect ? (
                       <button

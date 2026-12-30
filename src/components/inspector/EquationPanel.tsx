@@ -5,6 +5,7 @@ import { expandSyms, stripSyms } from '@/lib/latex';
 import { Tex } from '../ui/Math';
 import { CopyButton, roleColor } from '../ui/misc';
 import { Prose } from '../ui/Prose';
+import { ScrollX } from '../ui/ScrollX';
 import { useInspector } from './store';
 
 /**
@@ -54,7 +55,9 @@ export function EquationBlock({ equation: eq }: { equation: EquationDefinition }
           choose((e.target as HTMLElement).closest<HTMLElement>('[data-symbol]')?.dataset.symbol)
         }
       >
-        <Tex display>{html}</Tex>
+        <ScrollX label={eq.title}>
+          <Tex display>{html}</Tex>
+        </ScrollX>
       </div>
       <p className="max-w-[68ch] text-sm text-muted">{eq.explanation}</p>
       <div className="flex flex-wrap gap-1" role="group" aria-label={`Symbols in ${eq.title}`}>
@@ -110,9 +113,9 @@ export function EquationBlock({ equation: eq }: { equation: EquationDefinition }
           <ol className="mt-2 space-y-3 border-l-2 border-line pl-4">
             {eq.steps.map((s, i) => (
               <li key={i}>
-                <div className="overflow-x-auto">
+                <ScrollX label="Derivation step">
                   <Tex display>{s.latex}</Tex>
-                </div>
+                </ScrollX>
                 <Prose className="text-muted">{s.note}</Prose>
               </li>
             ))}

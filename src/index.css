@@ -165,8 +165,6 @@
   .eq .katex-display {
     margin: 0;
     padding-block: 0.35rem;
-    overflow-x: auto;
-    overflow-y: hidden;
   }
   .eq [data-symbol] {
     cursor: pointer;

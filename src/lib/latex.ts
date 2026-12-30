@@ -39,3 +39,37 @@ export function symIds(latex: string): string[] {
   });
   return ids;
 }
+
+/** Roughly how many characters wide an equation prints: commands count as one, markup as none. */
+const printedLength = (latex: string) =>
+  stripSyms(latex)
+    .replace(/\\(left|right|operatorname|mathrm|mathbf|bar|hat|tilde|q?quad|[,;:!])/g, '')
+    .replace(/\\[a-zA-Z]+/g, 'x')
+    .replace(/[{}\s_^\\]/g, '').length;
+
+/**
+ * The equation panel is narrow. Statements separated by ", \quad" go on their own lines when together
+ * they would not fit.
+ */
+export function stackClauses(latex: string, maxLength = 22): string {
+  if (latex.includes('\\begin{') || printedLength(latex) <= maxLength) return latex;
+  const clauses: string[] = [];
+  let depth = 0;
+  let from = 0;
+  for (let i = 0; i < latex.length; i++) {
+    const c = latex[i];
+    if (c === '{' || c === '(') depth++;
+    else if (c === '}' || c === ')') depth--;
+    else if (c === ',' && depth === 0) {
+      const gap = /^,\s*\\q?quad(?![a-zA-Z])\s*/.exec(latex.slice(i));
+      if (gap) {
+        clauses.push(latex.slice(from, i));
+        from = i + gap[0].length;
+        i = from - 1;
+      }
+    }
+  }
+  if (clauses.length === 0) return latex;
+  clauses.push(latex.slice(from));
+  return `\\begin{gathered}${clauses.join(' \\\\[0.5em] ')}\\end{gathered}`;
+}

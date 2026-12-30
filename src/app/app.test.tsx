@@ -54,7 +54,7 @@ describe('inspector', () => {
 
   it('reports the index and value of a selected tensor cell', async () => {
     const user = userEvent.setup();
-    await renderApp('/playground/attention');
+    await renderApp('/playground/attention?lab=attention-threads');
     await user.click(await screen.findByRole('tab', { name: 'Tensors' }));
     await user.click(screen.getByRole('button', { name: 'Weights' }));
     await user.click(screen.getByRole('button', { name: /^row it, column cat:/ }));

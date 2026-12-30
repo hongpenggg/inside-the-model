@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { EquationDefinition } from '@/content/types';
 import { cx } from '@/lib/format';
-import { expandSyms, stripSyms } from '@/lib/latex';
+import { expandSyms, stackClauses, stripSyms } from '@/lib/latex';
 import { Tex } from '../ui/Math';
 import { CopyButton, roleColor } from '../ui/misc';
 import { Prose } from '../ui/Prose';
@@ -20,7 +20,7 @@ export function EquationBlock({ equation: eq }: { equation: EquationDefinition }
   const box = useRef<HTMLDivElement>(null);
   const html = useMemo(() => {
     const roles = new Map(eq.symbols.map((s) => [s.id, s.role]));
-    return expandSyms(eq.latex, (id) => roles.get(id));
+    return expandSyms(stackClauses(eq.latex), (id) => roles.get(id));
   }, [eq]);
   const selected = eq.symbols.find((s) => s.id === symbolId);
 

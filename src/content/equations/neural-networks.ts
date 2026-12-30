@@ -287,3 +287,88 @@ export const backpropEquations: EquationDefinition[] = [
     ],
   },
 ];
+
+export const trainingEquations: EquationDefinition[] = [
+  {
+    id: 'training-loss',
+    title: 'The loss being lowered',
+    latex:
+      '\\begin{gathered}\\sym{loss}{L} = \\frac1N\\sum_{n=1}^{N} \\ell_n, \\qquad \\sym{p}{p_n} = \\sigma(\\sym{z}{z_n}) \\\\ \\ell_n = -\\sym{y}{y_n}\\ln p_n - (1-y_n)\\ln(1-p_n)\\end{gathered}',
+    explanation:
+      'Binary cross entropy, averaged over the points. The network gives a logit $z$ for each point and the sigmoid turns it into a probability of class 1.',
+    symbols: [
+      {
+        id: 'loss',
+        label: 'Loss',
+        latex: 'L',
+        role: 'loss',
+        operationId: 'loss',
+        meaning: 'One number that is small when the probabilities agree with the labels.',
+      },
+      {
+        id: 'y',
+        label: 'Label',
+        latex: 'y_n',
+        role: 'input',
+        operationId: 'loss',
+        meaning: 'The true class of point $n$: 0 or 1.',
+      },
+      {
+        id: 'p',
+        label: 'Predicted probability',
+        latex: 'p_n',
+        role: 'output',
+        operationId: 'forward',
+        meaning: 'The network’s probability that point $n$ belongs to class 1.',
+      },
+      {
+        id: 'z',
+        label: 'Logit',
+        latex: 'z_n',
+        role: 'hidden',
+        operationId: 'forward',
+        meaning: 'The single number coming out of the last layer, before the sigmoid.',
+      },
+    ],
+  },
+  {
+    id: 'training-update',
+    title: 'One update, from one mini-batch',
+    latex:
+      '\\sym{w}{w} \\leftarrow w - \\sym{eta}{\\eta}\\Big(\\sym{g}{\\frac{\\partial L_B}{\\partial w}} + \\sym{lambda}{\\lambda}\\,w\\Big)',
+    explanation:
+      'Plain gradient descent with an L2 penalty. Momentum, RMSProp and Adam replace the bracket with a running average or a rescaled version of it, and AdamW applies the decay term separately.',
+    symbols: [
+      {
+        id: 'w',
+        label: 'Weight',
+        latex: 'w',
+        role: 'param',
+        operationId: 'update',
+        meaning: 'Any one weight of the network. Biases are updated the same way, without decay.',
+      },
+      {
+        id: 'eta',
+        label: 'Learning rate',
+        latex: '\\eta',
+        operationId: 'update',
+        meaning: 'How far each update moves.',
+      },
+      {
+        id: 'g',
+        label: 'Mini-batch gradient',
+        latex: '\\partial L_B/\\partial w',
+        role: 'grad',
+        operationId: 'backward',
+        meaning: 'The gradient of the average loss over the points $B$ in this batch.',
+      },
+      {
+        id: 'lambda',
+        label: 'Weight decay',
+        latex: '\\lambda',
+        operationId: 'update',
+        meaning: 'Pulls weights towards zero. At 0 it does nothing.',
+      },
+    ],
+  },
+];

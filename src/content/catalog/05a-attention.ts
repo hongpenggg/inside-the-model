@@ -1,0 +1,67 @@
+import type { Topic } from '../types';
+
+const lab = (labId: string) => ({ path: '/playground/attention', labId });
+
+export const topics: Topic[] = [
+  {
+    slug: 'attention',
+    title: 'Attention',
+    summary:
+      'A soft lookup: compare a query with keys, then average the values by how well they match.',
+    aliases: ['scaled dot-product attention', 'query key value', 'soft lookup', 'qkv'],
+    category: 'Transformers',
+    difficulty: 'intermediate',
+    minutes: 12,
+    playground: lab('attention-threads'),
+    prerequisites: ['softmax', 'matrix-multiplication'],
+    related: ['self-attention'],
+  },
+  {
+    slug: 'self-attention',
+    title: 'Self-attention',
+    summary: 'Every token in a sequence gathers information from the others, step by step.',
+    aliases: ['intra-attention', 'attention weights', 'projection matrices'],
+    category: 'Transformers',
+    difficulty: 'intermediate',
+    minutes: 15,
+    playground: lab('self-attention'),
+    prerequisites: ['attention'],
+    related: ['causal-masking', 'multi-head-attention'],
+  },
+  {
+    slug: 'causal-masking',
+    title: 'Causal and padding masks',
+    summary: 'Remove the keys a token must not see, so one pass can train on every position.',
+    aliases: ['attention mask', 'causal mask', 'padding mask', 'look-ahead mask', 'future tokens'],
+    category: 'Transformers',
+    difficulty: 'intermediate',
+    minutes: 10,
+    playground: lab('self-attention'),
+    prerequisites: ['self-attention'],
+    related: ['multi-head-attention'],
+  },
+  {
+    slug: 'multi-head-attention',
+    title: 'Multi-head attention',
+    summary: 'Several smaller attention operations side by side, joined and mixed.',
+    aliases: ['heads', 'multihead', 'mha', 'output projection'],
+    category: 'Transformers',
+    difficulty: 'intermediate',
+    minutes: 10,
+    playground: lab('multi-head'),
+    prerequisites: ['self-attention'],
+    related: ['causal-masking'],
+  },
+  {
+    slug: 'positional-encoding',
+    title: 'Positional information',
+    summary: 'Attention alone ignores order. Sinusoidal, learned and rotary positions put it back.',
+    aliases: ['position embedding', 'sinusoidal', 'rope', 'rotary embedding', 'word order'],
+    category: 'Transformers',
+    difficulty: 'intermediate',
+    minutes: 14,
+    playground: lab('positional-encoding'),
+    prerequisites: ['self-attention'],
+    related: ['multi-head-attention'],
+  },
+];

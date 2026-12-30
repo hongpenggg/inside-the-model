@@ -28,7 +28,12 @@ export const playgrounds: Playground[] = [
     title: 'Self-attention',
     summary: 'Pick a token and follow its query through scores, weights and output.',
     category: 'Transformers',
-    labs: [{ id: 'attention-threads', label: 'Attention at a glance' }],
+    labs: [
+      { id: 'self-attention', label: 'Step by step' },
+      { id: 'multi-head', label: 'Multi-head' },
+      { id: 'positional-encoding', label: 'Positions' },
+      { id: 'attention-threads', label: 'Attention at a glance' },
+    ],
   },
   {
     path: '/playground/tensors',
@@ -63,11 +68,19 @@ export const playgrounds: Playground[] = [
     summary: 'Follow numbers through neurons forwards, and gradients through them backwards.',
     category: 'Neural networks',
     labs: [
+      { id: 'network-trainer', label: 'Train' },
       { id: 'dense-layer', label: 'Dense layer' },
       { id: 'activation-functions', label: 'Activations' },
       { id: 'forward-pass', label: 'Forward pass' },
       { id: 'backpropagation', label: 'Backpropagation' },
     ],
+  },
+  {
+    path: '/playground/network-builder',
+    title: 'Build your own network',
+    summary: 'Add layers and units, pick the data and watch the decision boundary as it trains.',
+    category: 'Neural networks',
+    labs: [{ id: 'network-trainer', label: 'Train' }],
   },
   {
     path: '/playground/gradient-descent',
@@ -81,6 +94,39 @@ export const playgrounds: Playground[] = [
       { id: 'batch-size', label: 'Batch size' },
       { id: 'schedules', label: 'Schedules and clipping' },
       { id: 'gradient-flow', label: 'Gradient flow' },
+    ],
+  },
+  {
+    path: '/playground/transformer',
+    title: 'Transformer lab',
+    summary: 'Open up a Transformer block, the whole architecture and the feed-forward network.',
+    category: 'Transformers',
+    labs: [
+      { id: 'transformer-block', label: 'Block' },
+      { id: 'architecture-explorer', label: 'Architecture' },
+      { id: 'feed-forward', label: 'Feed-forward' },
+    ],
+  },
+  {
+    path: '/playground/mamba',
+    title: 'Mamba lab',
+    summary: 'Step through a selective scan and follow a token through the Mamba block.',
+    category: 'State-space models',
+    labs: [
+      { id: 'selective-scan', label: 'Selective scan' },
+      { id: 'mamba-block', label: 'Mamba block' },
+    ],
+  },
+  {
+    path: '/playground/inference',
+    title: 'Inference lab',
+    summary: 'Generate token by token, then see what a cache, a longer sequence and tiling change.',
+    category: 'Transformers',
+    labs: [
+      { id: 'text-generation', label: 'Generate' },
+      { id: 'kv-cache', label: 'KV cache' },
+      { id: 'attention-complexity', label: 'Complexity' },
+      { id: 'flash-attention', label: 'FlashAttention' },
     ],
   },
 ];

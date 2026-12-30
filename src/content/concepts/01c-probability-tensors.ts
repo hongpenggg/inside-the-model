@@ -1,9 +1,9 @@
 import type { Concept } from '../types';
 
-const probability = (c: Omit<Concept, 'group' | 'topics'>): Concept => ({
+const probability = (c: Omit<Concept, 'group' | 'topics'> & Partial<Concept>): Concept => ({
+  topics: ['softmax'],
   ...c,
   group: 'Probability',
-  topics: ['softmax'],
 });
 const tensors = (c: Omit<Concept, 'group'>): Concept => ({ ...c, group: 'Tensors' });
 
@@ -39,6 +39,7 @@ export const concepts: Concept[] = [
       'A positive number that divides the logits before softmax. Below 1 it concentrates probability on the largest logit, and above 1 it spreads probability more evenly.',
     prerequisites: ['softmax'],
     related: ['entropy'],
+    topics: ['softmax', 'text-generation'],
   }),
   probability({
     slug: 'log-probability',

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { configDiff, defineConfig, mat, num, parseConfigParam, choice } from './config';
-import { fmt } from './format';
-import { expandSyms, stripSyms, symIds } from './latex';
+import { fmt, fmtCell } from './format';
+import { expandSyms, stackClauses, stripSyms, symIds } from './latex';
 import { extent, linearScale, ticks } from './scale';
 import { decodeStored } from './storage';
 
@@ -60,6 +60,17 @@ describe('latex symbols', () => {
   });
 });
 
+describe('stackClauses', () => {
+  it('puts statements on their own lines only when they are long', () => {
+    expect(stackClauses('a = b, \\quad c = d')).toBe('a = b, \\quad c = d');
+    expect(
+      stackClauses('f(x, y) = \\frac{a, \\quad b}{c} + ddddddd, \\qquad g(x) = eeeeeeee'),
+    ).toBe(
+      '\\begin{gathered}f(x, y) = \\frac{a, \\quad b}{c} + ddddddd \\\\[0.5em] g(x) = eeeeeeee\\end{gathered}',
+    );
+  });
+});
+
 describe('scales and formatting', () => {
   it('maps, inverts and picks round ticks', () => {
     const s = linearScale([0, 10], [100, 0]);
@@ -74,5 +85,7 @@ describe('scales and formatting', () => {
     expect(fmt(-Infinity)).toBe('−∞');
     expect(fmt(0.00001)).toBe('1.00e−5');
     expect(fmt(-0)).toBe('0.000');
+    expect(fmtCell(-0.001, 2)).toBe('≈0');
+    expect(fmtCell(0, 2)).toBe('0.00');
   });
 });

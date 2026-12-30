@@ -13,6 +13,10 @@ export function fmt(x: number, digits = 3): string {
   return x < 0 ? MINUS + body : body;
 }
 
+/** For grid cells, where width must not vary: a value too small to show reads as nearly zero. */
+export const fmtCell = (x: number, digits = 3) =>
+  x !== 0 && Math.abs(x) < 0.5 * 10 ** -digits ? '≈0' : fmt(x, digits);
+
 export const fmtInt = (x: number) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 export const fmtPercent = (x: number, digits = 1) => `${(x * 100).toFixed(digits)}%`;
 export const fmtVec = (xs: readonly number[], digits = 2) =>

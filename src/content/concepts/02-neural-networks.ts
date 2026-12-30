@@ -123,4 +123,64 @@ export const concepts: Concept[] = [
     related: ['activation-function'],
     topics: ['forward-propagation'],
   },
+  {
+    slug: 'training-loop',
+    title: 'Training loop',
+    definition:
+      'The repeated cycle of training: run a forward pass on a batch, measure the loss, run a backward pass for the gradients, and update the parameters.',
+    group,
+    prerequisites: ['backpropagation', 'loss-function'],
+    related: ['epoch'],
+    topics: ['training-a-network'],
+  },
+  {
+    slug: 'epoch',
+    title: 'Epoch',
+    definition:
+      'One pass over the whole training set. With 150 points and batches of 16, an epoch is 10 updates: nine of 16 points and one of 6.',
+    group,
+    prerequisites: ['training-loop'],
+    related: ['training-loop'],
+    topics: ['training-a-network'],
+  },
+  {
+    slug: 'decision-boundary',
+    title: 'Decision boundary',
+    definition:
+      'The set of inputs where a classifier is undecided between classes, for two classes the place where the probability is 0.5. A single neuron can only make it a straight line or a flat plane.',
+    group,
+    prerequisites: ['neuron'],
+    related: ['activation-function'],
+    topics: ['training-a-network', 'perceptron'],
+  },
+  {
+    slug: 'validation-set',
+    title: 'Validation set',
+    definition:
+      'Examples kept out of training and used to check how the model does on data it has not fitted, and to choose settings such as when to stop. A final, unused test set is needed for an unbiased result.',
+    group,
+    prerequisites: ['training-loop'],
+    related: ['generalization', 'overfitting'],
+    topics: ['generalization'],
+  },
+  {
+    slug: 'overfitting',
+    title: 'Overfitting',
+    definition:
+      'Fitting the particular training examples, noise included, at the cost of new ones. The usual sign is training loss that keeps falling while validation loss rises.',
+    group,
+    prerequisites: ['validation-set'],
+    related: ['generalization'],
+    topics: ['generalization'],
+  },
+  {
+    slug: 'generalization',
+    title: 'Generalisation',
+    definition:
+      'How well a model does on new data from the same source as its training data. It is what training is for, and it can only be estimated on data the model did not learn from.',
+    group,
+    prerequisites: ['training-loop'],
+    related: ['overfitting', 'validation-set'],
+    topics: ['generalization'],
+  },
 ];

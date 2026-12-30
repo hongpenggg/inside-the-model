@@ -172,7 +172,9 @@
   }
   .eq [data-symbol]:hover,
   .eq [data-symbol][data-on] {
-    background: color-mix(in srgb, currentColor 18%, transparent);
+    /* The tint stays faint so coloured symbols keep their contrast; the underline carries the state. */
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    box-shadow: 0 2px 0 currentColor;
   }
   .role-input {
     color: var(--input);

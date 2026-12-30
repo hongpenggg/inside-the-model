@@ -1,5 +1,5 @@
 import type { Role } from '@/content/types';
-import { cx, fmt } from '@/lib/format';
+import { cx, fmtCell } from '@/lib/format';
 import { NumberInput } from '../controls';
 import { roleColor } from '../ui/misc';
 
@@ -22,6 +22,8 @@ export function MatrixGrid({
   selected,
   onSelect,
   highlight,
+  removed,
+  format,
   onEdit,
   min = -10,
   max = 10,
@@ -43,6 +45,10 @@ export function MatrixGrid({
   onSelect?: (row: number, col: number) => void;
   /** Cells to outline, e.g. the row and column in use. */
   highlight?: (row: number, col: number) => boolean;
+  /** Cells that are masked out: crossed through, unshaded and announced as removed. */
+  removed?: (row: number, col: number) => boolean;
+  /** Replaces the printed text of a cell. Defaults to the value with `digits` decimals. */
+  format?: (value: number, row: number, col: number) => string;
   /** Makes cells editable. */
   onEdit?: (row: number, col: number, value: number) => void;
   min?: number;
@@ -96,6 +102,12 @@ export function MatrixGrid({
                   highlight?.(i, j) && 'outline-2 -outline-offset-2 outline-line-strong',
                   isSelected && 'outline-2 -outline-offset-2 outline-text',
                 );
+                const gone = removed?.(i, j) ?? false;
+                const text = format ? format(v, i, j) : fmtCell(v, digits);
+                const fill = gone
+                  ? 'linear-gradient(to bottom right, transparent 47%, var(--muted) 47% 53%, transparent 53%)'
+                  : background(v);
+                const look = cx(cell, gone && 'border border-dashed border-muted');
                 const name = `row ${rowLabels?.[i] ?? i + 1}, column ${colLabels?.[j] ?? j + 1}`;
                 return (
                   <td key={j} className="p-0">
@@ -117,19 +129,20 @@ export function MatrixGrid({
                       <button
                         type="button"
                         aria-pressed={isSelected}
-                        aria-label={`${name}: ${fmt(v, digits)}`}
+                        aria-label={`${name}: ${text}${gone ? ', removed by the mask' : ''}`}
                         onClick={() => onSelect(i, j)}
-                        className={cx(cell, 'w-full')}
-                        style={{ background: background(v) }}
+                        className={cx(look, 'w-full')}
+                        style={{ background: fill }}
                       >
-                        {fmt(v, digits)}
+                        <span className={cx(gone && 'rounded-sm bg-surface px-0.5')}>{text}</span>
                       </button>
                     ) : (
                       <div
-                        className={cx(cell, 'grid place-items-center')}
-                        style={{ background: background(v) }}
+                        className={cx(look, 'grid place-items-center')}
+                        style={{ background: fill }}
                       >
-                        {fmt(v, digits)}
+                        <span className={cx(gone && 'rounded-sm bg-surface px-0.5')}>{text}</span>
+                        {gone && <span className="sr-only">, removed by the mask</span>}
                       </div>
                     )}
                   </td>

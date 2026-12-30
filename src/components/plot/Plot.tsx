@@ -316,7 +316,7 @@ export function PlotLabel({
 
 /**
  * Draggable point. Arrow keys move it by `step` (ten times as far with Shift). Set axis="x" for a point
- * that slides along a curve.
+ * that slides along a curve, or axis="y" for one that only moves up and down.
  */
 export function DragHandle({
   at: [a, b],
@@ -332,7 +332,7 @@ export function DragHandle({
   label: string;
   role?: Role;
   step?: number;
-  axis?: 'both' | 'x';
+  axis?: 'both' | 'x' | 'y';
   /** [xMin, xMax, yMin, yMax]. Defaults to the visible domain. */
   bounds?: readonly [number, number, number, number];
 }) {
@@ -341,13 +341,13 @@ export function DragHandle({
   const move = (p: readonly [number, number]) => {
     const snap = (v: number, lo: number, hi: number) =>
       Math.min(hi, Math.max(lo, Number((Math.round(v / step) * step).toFixed(6))));
-    onMove([snap(p[0], xMin, xMax), axis === 'x' ? b : snap(p[1], yMin, yMax)]);
+    onMove([axis === 'y' ? a : snap(p[0], xMin, xMax), axis === 'x' ? b : snap(p[1], yMin, yMax)]);
   };
   const onKeyDown = (e: KeyboardEvent) => {
     const k = step * (e.shiftKey ? 10 : 1);
     const delta = {
-      ArrowLeft: [-k, 0],
-      ArrowRight: [k, 0],
+      ArrowLeft: axis === 'y' ? [0, -k] : [-k, 0],
+      ArrowRight: axis === 'y' ? [0, k] : [k, 0],
       ArrowUp: axis === 'x' ? [k, 0] : [0, k],
       ArrowDown: axis === 'x' ? [-k, 0] : [0, -k],
     }[e.key];
@@ -366,10 +366,12 @@ export function DragHandle({
       role="slider"
       tabIndex={0}
       aria-label={label}
-      aria-valuenow={a}
-      aria-valuemin={xMin}
-      aria-valuemax={xMax}
-      aria-valuetext={axis === 'x' ? fmt(a, 2) : `${fmt(a, 2)}, ${fmt(b, 2)}`}
+      aria-valuenow={axis === 'y' ? b : a}
+      aria-valuemin={axis === 'y' ? yMin : xMin}
+      aria-valuemax={axis === 'y' ? yMax : xMax}
+      aria-valuetext={
+        axis === 'x' ? fmt(a, 2) : axis === 'y' ? fmt(b, 2) : `${fmt(a, 2)}, ${fmt(b, 2)}`
+      }
       transform={`translate(${x(a)},${y(b)})`}
       onKeyDown={onKeyDown}
       onPointerDown={onPointer}

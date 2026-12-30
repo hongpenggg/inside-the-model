@@ -59,7 +59,7 @@ export function EquationBlock({ equation: eq }: { equation: EquationDefinition }
           <Tex display>{html}</Tex>
         </ScrollX>
       </div>
-      <p className="max-w-[68ch] text-sm text-muted">{eq.explanation}</p>
+      <Prose className="text-sm text-muted">{eq.explanation}</Prose>
       <div className="flex flex-wrap gap-1" role="group" aria-label={`Symbols in ${eq.title}`}>
         {eq.symbols.map((s) => (
           <button

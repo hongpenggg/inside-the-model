@@ -52,7 +52,7 @@ export function MatrixGrid({
   const color = roleColor(role);
   const background = (v: number) => {
     if (!shade || !Number.isFinite(v)) return undefined;
-    const pct = Math.min(1, Math.abs(v) / peak) * 48;
+    const pct = Math.min(1, Math.abs(v) / peak) * 44;
     const tint = `color-mix(in srgb, ${color} ${pct.toFixed(1)}%, var(--surface))`;
     return v < 0
       ? `repeating-linear-gradient(135deg, ${tint} 0 4px, var(--surface) 4px 8px)`

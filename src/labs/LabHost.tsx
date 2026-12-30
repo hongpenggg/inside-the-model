@@ -89,13 +89,15 @@ export function LabHost({
     setGeneration((g) => g + 1);
   };
   const reset = () => replace(lab.config.defaults);
+  // On a playground the lab sits directly under the page title; in a lesson, under a section.
+  const Heading = shareable ? 'h2' : 'h3';
   const isPreset = (p: Config) =>
     JSON.stringify(config) === JSON.stringify({ ...lab.config.defaults, ...p });
 
   return (
     <div className="@container min-w-0 rounded-xl border border-line bg-surface">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2.5 @xl:px-5">
-        <h3 className="mr-auto text-base">{lab.title}</h3>
+        <Heading className="mr-auto text-base">{lab.title}</Heading>
         <div className="flex flex-wrap items-center">
           {shareable && <CopyButton label="Copy link" text={() => window.location.href} />}
           <Button variant="ghost" aria-expanded={saving} onClick={() => setSaving((s) => !s)}>

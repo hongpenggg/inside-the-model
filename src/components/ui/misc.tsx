@@ -29,7 +29,9 @@ export function CopyButton({
   return (
     <Button variant="ghost" onClick={() => void copy()}>
       {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
-      <span aria-live="polite">{copied ? 'Copied' : label}</span>
+      <span aria-live="polite" className="whitespace-nowrap">
+        {copied ? 'Copied' : label}
+      </span>
     </Button>
   );
 }

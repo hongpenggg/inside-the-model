@@ -26,7 +26,7 @@ export const topics: Topic[] = [
     minutes: 15,
     playground: lab('self-attention'),
     prerequisites: ['attention'],
-    related: ['causal-masking', 'multi-head-attention'],
+    related: ['causal-masking', 'multi-head-attention', 'attention-is-not-explanation'],
   },
   {
     slug: 'causal-masking',
@@ -50,7 +50,7 @@ export const topics: Topic[] = [
     minutes: 10,
     playground: lab('multi-head'),
     prerequisites: ['self-attention'],
-    related: ['causal-masking'],
+    related: ['causal-masking', 'attention-is-not-explanation'],
   },
   {
     slug: 'positional-encoding',

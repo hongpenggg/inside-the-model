@@ -118,6 +118,17 @@ export const playgrounds: Playground[] = [
     ],
   },
   {
+    path: '/playground/state-space',
+    title: 'State-space lab',
+    summary: 'Follow a small state along a sequence, discretize it and compare its matrix form.',
+    category: 'State-space models',
+    labs: [
+      { id: 'state-evolution', label: 'State evolution' },
+      { id: 'discretization', label: 'Discretization' },
+      { id: 'state-space-duality', label: 'Duality' },
+    ],
+  },
+  {
     path: '/playground/inference',
     title: 'Inference lab',
     summary: 'Generate token by token, then see what a cache, a longer sequence and tiling change.',
@@ -127,6 +138,29 @@ export const playgrounds: Playground[] = [
       { id: 'kv-cache', label: 'KV cache' },
       { id: 'attention-complexity', label: 'Complexity' },
       { id: 'flash-attention', label: 'FlashAttention' },
+    ],
+  },
+  {
+    path: '/compare/transformer-vs-mamba',
+    title: 'Transformer and Mamba, side by side',
+    summary: 'Run one sentence through both, then see how work and memory grow with length.',
+    category: 'Comparison',
+    labs: [
+      { id: 'architecture-side-by-side', label: 'Side by side' },
+      { id: 'architecture-scaling', label: 'Scaling' },
+    ],
+  },
+  {
+    path: '/interpretability',
+    title: 'Interpretability lab',
+    summary: 'Look inside small trained networks, and see where each method can mislead.',
+    category: 'Interpretability',
+    labs: [
+      { id: 'activations', label: 'Activations' },
+      { id: 'feature-visualization', label: 'Feature visualization' },
+      { id: 'ablation', label: 'Ablation' },
+      { id: 'attribution', label: 'Attribution' },
+      { id: 'attention-patterns', label: 'Attention patterns' },
     ],
   },
 ];

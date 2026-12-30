@@ -18,7 +18,7 @@ export const topics: Topic[] = [
     minutes: 14,
     playground: { path: '/playground/neural-network', labId: 'dense-layer' },
     prerequisites: ['vectors', 'matrix-multiplication'],
-    related: ['activation-functions', 'forward-propagation'],
+    related: ['activation-functions', 'forward-propagation', 'training-a-network'],
   },
   {
     slug: 'activation-functions',
@@ -102,7 +102,7 @@ export const topics: Topic[] = [
     minutes: 15,
     playground: { path: '/playground/network-builder', labId: 'network-trainer' },
     prerequisites: ['backpropagation', 'gradient-descent'],
-    related: ['generalization', 'optimizers', 'stochastic-gradients'],
+    related: ['generalization', 'optimizers', 'stochastic-gradients', 'inspecting-activations'],
   },
   {
     slug: 'generalization',

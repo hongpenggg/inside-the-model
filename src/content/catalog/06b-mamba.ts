@@ -12,7 +12,7 @@ export const topics: Topic[] = [
     difficulty: 'advanced',
     minutes: 12,
     playground: lab('selective-scan'),
-    prerequisites: ['matrix-multiplication', 'activation-functions'],
+    prerequisites: ['state-space-models', 'discretization', 'activation-functions'],
     related: ['selective-scan', 'mamba-block'],
   },
   {
@@ -38,6 +38,6 @@ export const topics: Topic[] = [
     minutes: 14,
     playground: lab('mamba-block'),
     prerequisites: ['selective-scan'],
-    related: ['selective-state-space-models'],
+    related: ['selective-state-space-models', 'state-space-duality', 'transformer-vs-mamba'],
   },
 ];

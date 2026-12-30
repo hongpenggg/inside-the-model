@@ -159,7 +159,7 @@ export const backpropEquations: EquationDefinition[] = [
     id: 'backprop-neuron',
     title: 'One neuron, backwards',
     latex:
-      "\\begin{aligned}\\sym{dw}{\\frac{\\partial L}{\\partial w}} &= \\sym{dLa}{(a - y)} \\cdot \\sym{local}{\\phi'(z)} \\cdot \\sym{x}{x} \\\\[4pt] \\sym{db}{\\frac{\\partial L}{\\partial b}} &= (a-y)\\cdot\\phi'(z) \\cdot 1\\end{aligned}",
+      "\\begin{aligned}\\sym{dw}{\\frac{\\partial L}{\\partial w}} &= \\sym{dLa}{(a - y)} \\cdot \\sym{local}{\\phi'(z)} \\cdot \\sym{x}{x} \\\\[0.9em] \\sym{db}{\\frac{\\partial L}{\\partial b}} &= (a-y)\\cdot\\phi'(z) \\cdot 1\\end{aligned}",
     explanation:
       'Start at the loss and multiply local slopes on the way back to each parameter. The two share their first factors, which backpropagation computes once.',
     symbols: [

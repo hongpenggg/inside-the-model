@@ -10,6 +10,7 @@ const NAV = [
   { to: '/explore', label: 'Explore' },
   { to: '/learn', label: 'Learn' },
   { to: '/playground', label: 'Playgrounds' },
+  { to: '/compare/transformer-vs-mamba', label: 'Compare' },
   { to: '/concepts', label: 'Concepts' },
 ];
 

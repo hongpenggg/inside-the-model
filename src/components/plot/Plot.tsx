@@ -45,6 +45,8 @@ export function Plot({
   yLabel,
   square = false,
   origin = false,
+  xTickFormat = tickLabel,
+  yTickFormat = tickLabel,
   underlay,
   children,
 }: {
@@ -56,6 +58,9 @@ export function Plot({
   xLabel?: string;
   yLabel?: string;
   square?: boolean;
+  /** Text of a tick, e.g. powers of ten on a logarithmic axis. */
+  xTickFormat?: (v: number) => string;
+  yTickFormat?: (v: number) => string;
   /** Emphasise the lines x = 0 and y = 0. */
   origin?: boolean;
   /** Drawn beneath the grid, e.g. a canvas through <foreignObject>. */
@@ -122,7 +127,7 @@ export function Plot({
                   strokeOpacity={origin && t === 0 ? 1 : 0.55}
                 />
                 <text y={bottom + 18} textAnchor="middle">
-                  {tickLabel(t)}
+                  {xTickFormat(t)}
                 </text>
               </g>
             ))}
@@ -135,7 +140,7 @@ export function Plot({
                   strokeOpacity={origin && t === 0 ? 1 : 0.55}
                 />
                 <text x={M.left - 8} dy="0.32em" textAnchor="end">
-                  {tickLabel(t)}
+                  {yTickFormat(t)}
                 </text>
               </g>
             ))}

@@ -1,4 +1,11 @@
-import { memo, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import {
+  memo,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { marchingSquares } from '@/engine/calculus';
 import { linspace } from '@/engine/core';
 import type { Dataset } from '@/engine/training';
@@ -198,6 +205,7 @@ export function DecisionBoundary({
   probe,
   onProbe,
   maxSize = 480,
+  children,
 }: {
   /** Describes the picture in words, for screen readers. */
   title: string;
@@ -212,6 +220,8 @@ export function DecisionBoundary({
   probe?: [number, number];
   onProbe?: (p: [number, number]) => void;
   maxSize?: number;
+  /** Extra marks drawn over the field and the points, using usePlot(). */
+  children?: ReactNode;
 }) {
   const [ref, width] = useWidth<HTMLDivElement>(maxSize);
   const size = Math.min(width, maxSize);
@@ -236,6 +246,7 @@ export function DecisionBoundary({
           <Contour field={field} nx={nx} ny={ny} level={kind === 'probability' ? 0.5 : 0} />
           {onProbe && <ProbeArea onProbe={onProbe} />}
           {data && <Points data={data} />}
+          {children}
           {probe && onProbe && (
             <DragHandle at={probe} onMove={onProbe} label="Probe point" role="hidden" step={0.05} />
           )}

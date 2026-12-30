@@ -155,4 +155,6 @@ export interface LearningPath {
   assumes: string;
   /** Topic slugs in order. */
   topics: string[];
+  /** Topic slugs outside the path that its lessons build on. */
+  assumesTopics?: string[];
 }

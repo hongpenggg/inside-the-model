@@ -91,7 +91,10 @@ export function MatrixGrid({
           {data.map((row, i) => (
             <tr key={i}>
               {(rowLabels || corner) && (
-                <th scope="row" className="pr-2 text-left font-sans font-medium text-muted">
+                <th
+                  scope="row"
+                  className="pr-2 text-left font-sans whitespace-nowrap font-medium text-muted"
+                >
                   {rowLabels?.[i] ?? i}
                 </th>
               )}

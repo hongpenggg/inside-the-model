@@ -25,7 +25,7 @@ export const topics: Topic[] = [
     minutes: 10,
     playground: lab('kv-cache'),
     prerequisites: ['text-generation', 'multi-head-attention'],
-    related: ['attention-complexity'],
+    related: ['attention-complexity', 'transformer-vs-mamba'],
   },
   {
     slug: 'attention-complexity',
@@ -37,7 +37,7 @@ export const topics: Topic[] = [
     minutes: 10,
     playground: lab('attention-complexity'),
     prerequisites: ['kv-cache'],
-    related: ['flash-attention', 'transformer-block'],
+    related: ['flash-attention', 'transformer-block', 'transformer-vs-mamba'],
   },
   {
     slug: 'flash-attention',

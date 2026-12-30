@@ -98,8 +98,11 @@ function diagnose(phi: Activation, z: number): { title: string; text: string } |
 function ActivationFunctions({ config: c, set }: LabProps<Config>) {
   const phi = useMemo(() => getActivation(c.fn, { slope: c.slope }), [c.fn, c.slope]);
   const other = useMemo(
-    () => (c.compare === 'none' ? null : getActivation(c.compare, { slope: c.slope })),
-    [c.compare, c.slope],
+    () =>
+      c.compare === 'none' || c.compare === c.fn
+        ? null
+        : getActivation(c.compare, { slope: c.slope }),
+    [c.compare, c.fn, c.slope],
   );
   const z = c.z;
   const a = phi.f(z);

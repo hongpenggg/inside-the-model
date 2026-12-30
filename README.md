@@ -4,6 +4,18 @@ Understand what happens inside the model: an interactive laboratory for the math
 computation behind machine learning. Everything runs in the browser, and every number shown is computed
 by the engine in `src/engine`.
 
+## What is in it
+
+- **Foundations:** vectors, matrices, derivatives, tensors, softmax.
+- **Training:** neurons, backpropagation, eight loss functions, optimizers, and a network builder that
+  trains in the browser.
+- **Transformers:** attention, positions, the block and architecture, generation, KV cache, cost.
+- **State-space models:** state evolution, discretization, selective scan, the Mamba block, duality.
+- **Beyond:** Transformer and Mamba side by side, interpretability, a concept graph, six learning paths.
+
+Models are small and mostly untrained. They show how the computation works, not how a production model
+behaves.
+
 ## Run it
 
 Requires Node 22.22 or later.

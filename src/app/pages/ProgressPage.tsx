@@ -2,7 +2,7 @@ import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Button, ButtonLink, IconButton } from '@/components/ui/Button';
-import { getTopic, isPresent, playgrounds, topicHref, topics } from '@/content';
+import { getTopic, isPresent, learningPaths, playgrounds, topicHref, topics } from '@/content';
 import {
   clearProgress,
   experimentStore,
@@ -11,6 +11,7 @@ import {
 } from '@/lib/progress';
 import { useStored } from '@/lib/storage';
 import { Page, PageHeader, useTitle } from '../page';
+import { duration, ProgressBar, pathProgress } from './PathProgress';
 
 export function experimentHref(e: SavedExperiment): string | null {
   const page = playgrounds.find((p) => p.labs.some((l) => l.id === e.labId));
@@ -24,14 +25,61 @@ export function ProgressPage() {
   const { recent, completed } = useStored(progressStore);
   const experiments = useStored(experimentStore);
   const [confirming, setConfirming] = useState(false);
+  const [cleared, setCleared] = useState(false);
   const lessons = topics.filter((t) => t.minutes !== undefined);
   const done = lessons.filter((t) => completed.includes(t.slug));
   const empty = recent.length === 0 && completed.length === 0 && experiments.length === 0;
   return (
     <Page>
       <PageHeader title="Your progress">
-        <p>Stored only in this browser. There is no account, and nothing is sent anywhere.</p>
+        <p>
+          Stored only in this browser. There is no account, and nothing is sent anywhere, so it does
+          not follow you to another device, and clearing the browser’s site data removes it.
+        </p>
       </PageHeader>
+      <p role="status" className={cleared ? 'mb-6 font-semibold' : 'sr-only'}>
+        {cleared ? 'Progress and saved experiments were cleared.' : ''}
+      </p>
+      <section aria-labelledby="paths-heading" className="mb-12">
+        <h2 id="paths-heading" className="mb-3 text-xl">
+          Learning paths
+        </h2>
+        <ul className="grid gap-x-12 lg:grid-cols-2">
+          {learningPaths.map((p) => {
+            const { list, done, next, remaining } = pathProgress(p, completed);
+            return (
+              <li key={p.slug} className="space-y-1.5 border-t border-line py-4">
+                <h3 className="text-base font-semibold">
+                  <Link to={`/learning-paths/${p.slug}`} className="hover:underline">
+                    {p.title}
+                  </Link>
+                </h3>
+                <ProgressBar
+                  label={`${p.title}: lessons completed`}
+                  value={done}
+                  max={list.length}
+                />
+                <p className="text-sm text-muted">
+                  {done} of {list.length} completed
+                  {next ? (
+                    <>
+                      , about {duration(remaining)} left. Next:{' '}
+                      <Link
+                        to={topicHref(next)}
+                        className="text-text underline decoration-line-strong underline-offset-4"
+                      >
+                        {next.title}
+                      </Link>
+                    </>
+                  ) : (
+                    '. Path finished.'
+                  )}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
       {empty ? (
         <div className="space-y-4 border-t border-line pt-8">
           <p className="max-w-[60ch]">
@@ -49,12 +97,9 @@ export function ProgressPage() {
             <p className="mt-1 mb-3">
               {done.length} of {lessons.length} completed
             </p>
-            <progress
-              aria-label="Lessons completed"
-              value={done.length}
-              max={lessons.length}
-              className="mb-6 h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-text [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:bg-text"
-            />
+            <div className="mb-6">
+              <ProgressBar label="Lessons completed" value={done.length} max={lessons.length} />
+            </div>
             {recent.length > 0 && <h3 className="mb-2 text-lg">Recently viewed</h3>}
             <ul>
               {recent
@@ -121,14 +166,24 @@ export function ProgressPage() {
                   onClick={() => {
                     clearProgress();
                     setConfirming(false);
+                    setCleared(true);
                   }}
                 >
                   Clear everything
                 </Button>
-                <Button onClick={() => setConfirming(false)}>Keep it</Button>
+                <Button autoFocus onClick={() => setConfirming(false)}>
+                  Keep it
+                </Button>
               </div>
             ) : (
-              <Button onClick={() => setConfirming(true)}>Clear progress</Button>
+              <Button
+                onClick={() => {
+                  setConfirming(true);
+                  setCleared(false);
+                }}
+              >
+                Clear progress
+              </Button>
             )}
           </section>
         </div>

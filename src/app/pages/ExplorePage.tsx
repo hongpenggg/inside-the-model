@@ -19,7 +19,8 @@ export function ExplorePage() {
         else p.delete(k);
         return p;
       },
-      { replace: true, preventScrollReset: true },
+      // Synchronous, or fast typing overtakes the URL and loses letters.
+      { replace: true, preventScrollReset: true, flushSync: true },
     );
   const results = searchTopics(topics, {
     query: get('q'),

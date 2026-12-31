@@ -55,7 +55,7 @@ export function ConceptsPage() {
     return next;
   };
   const update = (changes: Record<string, string>, replace = true) =>
-    setParams(withParams(changes), { replace, preventScrollReset: true });
+    setParams(withParams(changes), { replace, preventScrollReset: true, flushSync: true });
   const href = (changes: Record<string, string>) => `/concepts?${withParams(changes)}`;
 
   const graph = useMemo(

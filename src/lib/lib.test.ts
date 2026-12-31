@@ -21,7 +21,9 @@ describe('defineConfig', () => {
     for (const junk of [null, 'x', 3, [], undefined])
       expect(schema.parse(junk).config).toEqual(schema.defaults);
     expect(schema.parse({ lr: NaN }).invalid).toEqual(['lr']);
-    expect(parseConfigParam('{bad')).toBeUndefined();
+    // null marks an unreadable link, so the page can say so; undefined means there was none.
+    expect(parseConfigParam('{bad')).toBeNull();
+    expect(parseConfigParam(null)).toBeUndefined();
   });
   it('round-trips through the diff used in links', () => {
     const config = { ...schema.defaults, lr: 0.3 };

@@ -83,7 +83,16 @@ export function usePlayback(length: number, { stepMs = 900, initial = 0 } = {}):
   const index = Math.min(raw, last);
   const atEnd = index >= last;
   const playing = wantsPlay && !atEnd;
-  useTicker(() => setRaw(Math.min(index + 1, last)), stepMs / speed, playing);
+  useTicker(
+    () => {
+      const next = Math.min(index + 1, last);
+      setRaw(next);
+      // Finished, so a trace that later gets longer does not start playing by itself.
+      if (next === last) setWantsPlay(false);
+    },
+    stepMs / speed,
+    playing,
+  );
   const go = (i: number) => {
     setWantsPlay(false);
     setRaw(Math.min(last, Math.max(0, i)));

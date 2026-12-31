@@ -26,6 +26,7 @@ export interface InspectorState {
   symbols: Record<string, string>;
   tensors: NamedTensor[];
   setActiveOp(id: string | null): void;
+  /** Selecting also highlights the symbol's operation; passing null clears both. */
   selectSymbol(id: string | null, operationId?: string): void;
   publish(p: { symbols?: Record<string, string>; tensors?: NamedTensor[] }): void;
 }
@@ -40,7 +41,7 @@ export const createInspectorStore = (): InspectorStore =>
     tensors: [],
     setActiveOp: (activeOp) => set({ activeOp }),
     selectSymbol: (symbolId, operationId) =>
-      set(operationId ? { symbolId, activeOp: operationId } : { symbolId }),
+      set(operationId ? { symbolId, activeOp: symbolId && operationId } : { symbolId }),
     publish: (p) => set({ symbols: p.symbols ?? {}, tensors: p.tensors ?? [] }),
   }));
 

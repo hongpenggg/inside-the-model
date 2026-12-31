@@ -132,11 +132,12 @@ export function configDiff<C extends object>(schema: ConfigSchema<C>, config: C)
   ) as Partial<C>;
 }
 
+/** undefined when there is no parameter, null when it cannot be read. */
 export function parseConfigParam(param: string | null): unknown {
   if (!param) return undefined;
   try {
     return JSON.parse(param);
   } catch {
-    return undefined;
+    return null;
   }
 }

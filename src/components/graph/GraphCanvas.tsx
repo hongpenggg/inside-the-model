@@ -101,7 +101,7 @@ export function GraphCanvas({
   const [scrollX, setScrollX] = useState(0);
   const [focused, setFocused] = useState<string>();
   const drag = useRef<{ x: number; y: number; left: number; top: number; moved: boolean }>(null);
-  const lastClicked = useRef<string>(null);
+  const lastClicked = useRef({ node: '', at: 0 });
   const fitted = useRef(false);
 
   const current =
@@ -170,15 +170,16 @@ export function GraphCanvas({
   const onClick = (e: MouseEvent, node: string) => {
     if (!onSelect || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    lastClicked.current = node;
+    lastClicked.current = { node, at: e.timeStamp };
     onSelect(node);
   };
   // Selecting can move the node away from the pointer, so a double click is read from the first one.
   const onDoubleClick = (e: MouseEvent) => {
-    if (e.detail >= 2 && onSelect && lastClicked.current) {
+    const { node, at } = lastClicked.current;
+    if (onSelect && node && e.timeStamp - at < 800) {
       e.preventDefault();
       e.stopPropagation();
-      void navigate(`/concepts/${lastClicked.current}`);
+      void navigate(`/concepts/${node}`);
     }
   };
 

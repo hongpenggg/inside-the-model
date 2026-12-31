@@ -59,7 +59,8 @@ export function KnowledgeCheck({ check }: { check: CheckDefinition }) {
           <label className="block text-sm">
             Your answer
             <input
-              inputMode="decimal"
+              // The decimal keypad on iOS has no minus key.
+              inputMode="text"
               value={answer}
               onChange={(e) => change(e.target.value)}
               className="mt-1 block min-h-11 w-40 rounded-md border border-line-strong bg-bg px-3 font-mono text-base"

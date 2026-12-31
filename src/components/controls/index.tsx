@@ -115,8 +115,10 @@ export function NumberInput({
 }) {
   const id = useId();
   const [draft, setDraft] = useState<string | null>(null);
+  // The site prints a true minus sign, so a copied value has one.
+  const read = (s: string) => Number(s.replace('\u2212', '-'));
   const check = (s: string) => {
-    const v = Number(s);
+    const v = read(s);
     if (s.trim() === '' || !Number.isFinite(v)) return 'Enter a number.';
     if (v < min || v > max) return `Enter a value from ${min} to ${max}.`;
     if (integer && !Number.isInteger(v)) return 'Enter a whole number.';
@@ -131,13 +133,14 @@ export function NumberInput({
       <input
         id={id}
         type="text"
-        inputMode="decimal"
+        // The decimal keypad on iOS has no minus key.
+        inputMode={min < 0 ? 'text' : 'decimal'}
         value={draft ?? String(Number(value.toFixed(4)))}
         aria-invalid={error !== null}
         aria-describedby={error ? `${id}-error` : undefined}
         onChange={(e) => {
           setDraft(e.target.value);
-          if (check(e.target.value) === null) onChange(Number(e.target.value));
+          if (check(e.target.value) === null) onChange(read(e.target.value));
         }}
         onBlur={() => setDraft(null)}
         className="min-h-10 w-full min-w-0 rounded-md border border-line-strong bg-bg px-2.5 font-mono text-sm tabular-nums aria-invalid:border-loss"

@@ -30,7 +30,7 @@ export function LessonPage() {
   const lesson = loadLesson(topicSlug);
   if (!topic || !lesson) return <NotFoundPage />;
   return (
-    <Suspense fallback={<Loading label="Loading the lesson" />}>
+    <Suspense fallback={<Loading tall label="Loading the lesson" />}>
       <Lesson key={topicSlug} topic={topic} promise={lesson} />
     </Suspense>
   );
@@ -50,6 +50,10 @@ function Lesson({ topic, promise }: { topic: Topic; promise: Promise<LessonDefin
   const wide = useMediaQuery('(min-width: 80rem)');
   useTitle(topic.title);
   useEffect(() => markViewed(topic.slug), [topic.slug]);
+  // The section in a link does not exist until the lesson has loaded, so the browser cannot scroll to it.
+  useEffect(() => {
+    document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
+  }, []);
 
   // Each section has its own store, so its prose, equations and lab share one selection.
   const [stores] = useState(
@@ -275,7 +279,7 @@ function Section({
         </Button>
       )}
       {s.labId && showLab && (
-        <Suspense fallback={<Loading label="Loading the lab" />}>
+        <Suspense fallback={<Loading tall label="Loading the lab" />}>
           <LabHost labId={s.labId} initial={s.labConfig} />
         </Suspense>
       )}

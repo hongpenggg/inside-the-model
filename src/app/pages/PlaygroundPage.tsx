@@ -8,6 +8,7 @@ import { loadLab } from '@/labs';
 import { LabHost } from '@/labs/LabHost';
 import { parseConfigParam } from '@/lib/config';
 import { cx } from '@/lib/format';
+import { notify } from '@/lib/storage';
 import { Loading, Page, PageHeader, useTitle } from '../page';
 import { NotFoundPage } from './ErrorPages';
 
@@ -23,6 +24,7 @@ export function PlaygroundPage() {
 
 function PlaygroundView({ playground: p }: { playground: Playground }) {
   const [params] = useSearchParams();
+  const { key: visit } = useLocation();
   const active = p.labs.find((l) => l.id === params.get('lab')) ?? p.labs[0];
   useTitle(p.title);
   if (!active) return <NotFoundPage />;
@@ -44,6 +46,11 @@ function PlaygroundView({ playground: p }: { playground: Playground }) {
               key={l.id}
               to={`${p.path}?lab=${l.id}`}
               preventScrollReset
+              // Following it would drop the lab's settings from the URL but not from the lab.
+              onClick={(e) => {
+                if (l.id === active.id && !e.metaKey && !e.ctrlKey && !e.shiftKey)
+                  e.preventDefault();
+              }}
               aria-current={l.id === active.id ? 'page' : undefined}
               className={cx(
                 '-mb-px flex min-h-11 shrink-0 items-center border-b-2 px-3 font-medium',
@@ -57,7 +64,11 @@ function PlaygroundView({ playground: p }: { playground: Playground }) {
           ))}
         </nav>
       )}
-      <LabWithInspector key={active.id} labId={active.id} initialParam={params.get('c')} />
+      <LabWithInspector
+        key={`${active.id} ${visit}`}
+        labId={active.id}
+        initialParam={params.get('c')}
+      />
       {lessons.length > 0 && (
         <p className="mt-8 text-muted">
           Explained step by step in{' '}
@@ -85,6 +96,10 @@ function LabWithInspector({ labId, initialParam }: { labId: string; initialParam
   const [initial] = useState(() => parseConfigParam(initialParam));
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (initial === null)
+      notify('The settings in this link could not be read, so the lab uses its defaults.');
+  }, [initial]);
 
   // The configuration lives in the URL, so refreshing or sharing the page restores it. Written with
   // history.replaceState, after a pause, to avoid re-rendering the route on every slider movement.
@@ -100,7 +115,7 @@ function LabWithInspector({ labId, initialParam }: { labId: string; initialParam
 
   return (
     <InspectorContext value={store}>
-      <Suspense fallback={<Loading label="Loading the lab" />}>
+      <Suspense fallback={<Loading tall label="Loading the lab" />}>
         <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_25rem]">
           <LabHost labId={labId} initial={initial} shareable onConfigChange={writeUrl} />
           <aside

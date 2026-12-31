@@ -20,8 +20,9 @@ export const PageHeader = ({ title, children }: { title: string; children?: Reac
   </header>
 );
 
-export const Loading = ({ label = 'Loading' }: { label?: string }) => (
-  <p role="status" className="py-16 text-center text-muted">
+/** `tall` holds a screen of space, so the footer does not jump when a whole lab or lesson arrives. */
+export const Loading = ({ label = 'Loading', tall }: { label?: string; tall?: boolean }) => (
+  <p role="status" className={cx('py-16 text-center text-muted', tall && 'min-h-dvh')}>
     {label}
   </p>
 );

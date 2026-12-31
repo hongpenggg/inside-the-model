@@ -46,10 +46,11 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const { pathname } = useLocation();
-  const [lastPath, setLastPath] = useState(pathname);
-  if (lastPath !== pathname) {
-    setLastPath(pathname);
+  // The key changes on every navigation, including one to a page that is already open.
+  const { key } = useLocation();
+  const [lastKey, setLastKey] = useState(key);
+  if (lastKey !== key) {
+    setLastKey(key);
     setOpen(false);
   }
   return (

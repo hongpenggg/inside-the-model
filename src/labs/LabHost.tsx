@@ -35,14 +35,7 @@ class LabErrorBoundary extends Component<
     return (
       <Callout tone="error" title="This configuration cannot be computed">
         <p className="mb-3">{error.message}</p>
-        <Button
-          onClick={() => {
-            this.props.onReset();
-            this.setState({ error: null });
-          }}
-        >
-          Reset to the default configuration
-        </Button>
+        <Button onClick={this.props.onReset}>Reset to the default configuration</Button>
       </Callout>
     );
   }
@@ -88,7 +81,8 @@ export function LabHost({
     setConfig(next);
     setGeneration((g) => g + 1);
   };
-  const reset = () => replace(lab.config.defaults);
+  // A lesson step starts from its own setup, which its text describes, so Reset returns to that.
+  const reset = () => replace(shareable ? lab.config.defaults : start.config);
   // On a playground the lab sits directly under the page title; in a lesson, under a section.
   const Heading = shareable ? 'h2' : 'h3';
   const isPreset = (p: Config) =>
@@ -149,8 +143,8 @@ export function LabHost({
         </div>
       )}
       <div className="p-4 @xl:p-5">
-        <LabErrorBoundary onReset={reset}>
-          <lab.Component key={generation} config={config} set={set} />
+        <LabErrorBoundary key={generation} onReset={() => replace(lab.config.defaults)}>
+          <lab.Component config={config} set={set} />
         </LabErrorBoundary>
       </div>
     </div>

@@ -17,7 +17,7 @@ export const concepts: Concept[] = [
     slug: 'weight',
     title: 'Weight',
     definition:
-      'A learned number that multiplies one input of a neuron. Its size says how much that input matters and its sign says which way it pushes.',
+      'A learned number that multiplies one input of a neuron. For inputs on similar scales, its size sets how strongly that input moves the weighted sum, and its sign sets the direction. Size alone does not say how much the input matters to the final output.',
     group,
     prerequisites: [],
     related: ['neuron', 'weight-initialization'],

@@ -414,7 +414,6 @@ assert np.allclose((np.maximum(x[1:2] @ W1 + b1, 0)) @ W2 + b2, relu_out[1:2])`,
     },
     {
       language: 'pytorch',
-      note: 'Not run here: PyTorch is not installed.',
       code: `
 import torch
 from torch import nn

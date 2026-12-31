@@ -57,7 +57,7 @@ The strength $\\lambda$ matters. Too little changes nothing. Too much holds the 
       labId: 'network-trainer',
       labConfig: { ...overfit, weightDecay: 0.03 },
       tryThis:
-        'This is the same run with weight decay 0.03. At epoch 400 validation loss is about 0.24 and validation accuracy 95%. Now set weight decay to 0.1 and press "Reset weights": the loss sticks near 0.69, which is guessing.',
+        'This is the same run with λ = 0.03. The lab trains with Adam, so λ acts as an L2 penalty that Adam rescales, not as the plain step above. At epoch 400 validation loss is about 0.24 and validation accuracy 95%, while training accuracy falls to 75%. Now set weight decay to 0.1 and press "Reset weights": the loss sticks near 0.69, which is guessing. These thresholds belong to this optimizer: AdamW with the same values behaves differently.',
       advanced: `
 Adding $\\lambda w$ to the gradient is an **L2 penalty**, the same as adding $\\tfrac{\\lambda}{2}\\sum w^2$ to the loss. With plain gradient descent this is exactly weight decay. With Adam it is not, because Adam rescales the penalty along with the gradient. **AdamW** applies the decay separately from the gradient, so the same $\\lambda$ behaves differently there.`,
     },

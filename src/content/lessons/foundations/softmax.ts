@@ -55,7 +55,7 @@ Models usually work with the logarithm of a probability. A probability of 1 has 
       id: 'stability',
       title: 'The formula as written can fail',
       body: `
-Computers store numbers with limited range. In 64-bit arithmetic, $e^{709}$ can still be stored but $e^{710}$ becomes Infinity. If two logits are that large, the division is Infinity over Infinity, and the result is \`NaN\`, "not a number".
+Computers store numbers with limited range. In 64-bit arithmetic, $e^{709}$ can still be stored but $e^{710}$ becomes Infinity. If even one logit is that large, the sum is Infinity and that class's probability is Infinity over Infinity, which is \`NaN\`, "not a number".
 
 The fix is to subtract the largest logit from all of them first. The probabilities are mathematically unchanged, the largest exponential is now exactly 1, and nothing can overflow. Libraries such as NumPy do not do this for you in a handwritten softmax.`,
       labId: 'softmax',
@@ -63,7 +63,7 @@ The fix is to subtract the largest logit from all of them first. The probabiliti
       tryThis:
         'The logits are 1002, 1001 and 1000. Read the two tables: the naive one is all NaN, the stable one gives the same probabilities as for 2, 1 and 0.',
       advanced: `
-16-bit floating point, common in training, overflows above 65,504, which is about $e^{11.1}$. A logit of 12 is already too large for the naive form there.
+The 16-bit format float16 overflows above 65,504, which is about $e^{11.1}$, so a logit of 12 is already too large for the naive form there. The other common 16-bit format, bfloat16, reaches about $e^{88}$ but keeps fewer digits.
 
 The same trick gives a stable logarithm of a sum of exponentials, usually called \`logsumexp\`: $\\log \\sum_j e^{z_j} = m + \\log \\sum_j e^{z_j - m}$.`,
     },

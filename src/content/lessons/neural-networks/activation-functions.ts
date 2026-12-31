@@ -39,7 +39,7 @@ The flat parts matter because training multiplies the gradient by the slope. The
       body: `
 **ReLU** is $\\max(0, z)$. For positive inputs the slope is exactly 1, so gradients pass through unchanged, and it is cheap to compute. These two properties made deep networks much easier to train.
 
-The price is the left side. Where $z < 0$ the output and the slope are both 0. If a neuron's $z$ is negative for every training example, its weights receive no gradient and never change: it is **dead**. **Leaky ReLU** keeps a small slope there, often 0.01, so there is always a way back.
+The price is the left side. Where $z < 0$ the output and the slope are both 0. If a neuron's $z$ is negative for every training example, its weights receive no gradient from the loss, so plain gradient descent leaves them unchanged: it is **dead**. Weight decay can still move them, and in a deeper layer a change upstream can revive it. **Leaky ReLU** keeps a small slope there, often 0.01, so some gradient always gets through.
 
 At exactly 0 the graph has a corner and no derivative. Libraries pick one of the two sides, usually 0.`,
       labId: 'activation-functions',

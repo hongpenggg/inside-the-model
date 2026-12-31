@@ -1,0 +1,55 @@
+import type { Topic } from '../types';
+
+export const topics: Topic[] = [
+  {
+    slug: 'derivatives',
+    title: 'Derivatives',
+    summary: 'The slope of a curve, how to estimate it, and where it does not exist.',
+    aliases: [
+      'slope',
+      'tangent',
+      'differentiation',
+      'finite difference',
+      'subgradient',
+      'calculus',
+    ],
+    category: 'Mathematical foundations',
+    difficulty: 'foundation',
+    minutes: 12,
+    playground: { path: '/playground/calculus', labId: 'derivative-explorer' },
+    prerequisites: [],
+    related: ['chain-rule'],
+  },
+  {
+    slug: 'gradients',
+    title: 'Gradients and Jacobians',
+    summary: 'Partial derivatives, the direction of steepest ascent, and vector outputs.',
+    aliases: [
+      'gradient',
+      'partial derivative',
+      'steepest descent',
+      'jacobian',
+      'contour',
+      'saddle point',
+    ],
+    category: 'Mathematical foundations',
+    difficulty: 'foundation',
+    minutes: 15,
+    playground: { path: '/playground/calculus', labId: 'gradient-field' },
+    prerequisites: ['derivatives', 'vectors'],
+    related: ['chain-rule'],
+  },
+  {
+    slug: 'chain-rule',
+    title: 'The chain rule',
+    summary:
+      'Differentiate a composition by multiplying local slopes, the core of backpropagation.',
+    aliases: ['composition', 'backpropagation', 'backward pass', 'local derivative'],
+    category: 'Mathematical foundations',
+    difficulty: 'foundation',
+    minutes: 10,
+    playground: { path: '/playground/calculus', labId: 'chain-rule' },
+    prerequisites: ['derivatives'],
+    related: ['gradients'],
+  },
+];

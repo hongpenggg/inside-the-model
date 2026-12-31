@@ -1,0 +1,85 @@
+import type { Concept } from '../types';
+
+const c = (
+  slug: string,
+  title: string,
+  definition: string,
+  prerequisites: string[],
+  related: string[],
+  topics: string[],
+): Concept => ({
+  slug,
+  title,
+  definition,
+  group: 'State-space models',
+  prerequisites,
+  related,
+  topics,
+});
+
+export const concepts: Concept[] = [
+  c(
+    'state-space-model',
+    'State-space model',
+    'A system that carries a state $h$ and reads an output from it: in continuous time $dh/dt = Ah + Bx$ and $y = Ch + Dx$. After discretization it is the recurrence $h_t = \\bar A h_{t-1} + \\bar B x_t$.',
+    ['matrix'],
+    ['state', 'recurrence', 'discretization', 'selective-state-space'],
+    ['state-space-models'],
+  ),
+  c(
+    'state',
+    'State',
+    'The fixed number of values a sequential model keeps between steps. Everything it can still use about earlier inputs has to be in them.',
+    [],
+    ['state-space-model', 'recurrence', 'kv-cache'],
+    ['state-space-models'],
+  ),
+  c(
+    'recurrence',
+    'Recurrence',
+    'A rule that computes each step from the result of the previous step and the current input. It takes constant work per step, and the steps follow one another unless the rule allows a parallel scan.',
+    [],
+    ['state', 'parallel-scan', 'impulse-response'],
+    ['state-space-models'],
+  ),
+  c(
+    'state-transition',
+    'State transition',
+    'The matrix that says what happens to the state itself: $A$ as a rate in continuous time, $\\bar A$ as a one-step factor. Its eigenvalues decide what fades, grows or oscillates.',
+    ['state'],
+    ['stability', 'discretization'],
+    ['state-space-models'],
+  ),
+  c(
+    'discretization',
+    'Discretization',
+    'Replacing a continuous system by a rule that advances it one step of length $\\Delta$. Different rules assume different things about what happens inside the step.',
+    ['state-space-model'],
+    ['zero-order-hold', 'step-size-delta', 'stability'],
+    ['discretization'],
+  ),
+  c(
+    'zero-order-hold',
+    'Zero-order hold',
+    'The discretization that holds the input constant during each step: $\\bar A = e^{\\Delta A}$ and $\\bar B = \\int_0^{\\Delta} e^{sA} ds\\, B$. It is exact at the sample times when the input really is piecewise constant.',
+    ['discretization'],
+    ['step-size-delta'],
+    ['discretization'],
+  ),
+  c(
+    'impulse-response',
+    'Impulse response',
+    'The output produced by a single 1 followed by zeros. For a fixed linear model it is the kernel $K_\\ell = C \\bar A^{\\ell} \\bar B$, plus $D$ at the first step, and the output for any input is its convolution with that input.',
+    ['state-space-model'],
+    ['recurrence', 'causal-convolution'],
+    ['state-space-models'],
+  ),
+  c(
+    'stability',
+    'Stability',
+    'Whether what is in the state stays bounded without new input. A continuous system is stable when the eigenvalues of $A$ have negative real parts, and a recurrence when the eigenvalues of $\\bar A$ have magnitude below 1.',
+    ['state-transition'],
+    ['discretization'],
+    ['state-space-models', 'discretization'],
+  ),
+];

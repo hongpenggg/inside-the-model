@@ -1,0 +1,85 @@
+import type { Concept } from '../types';
+
+const c = (
+  slug: string,
+  title: string,
+  definition: string,
+  prerequisites: string[],
+  related: string[],
+  topics: string[],
+): Concept => ({
+  slug,
+  title,
+  definition,
+  group: 'Interpretability',
+  prerequisites,
+  related,
+  topics,
+});
+
+export const concepts: Concept[] = [
+  c(
+    'activation-inspection',
+    'Activation inspection',
+    'Recording the values inside a network while it processes examples, then asking which inputs make each unit large or small. It describes behaviour on the examples used and nothing beyond them.',
+    ['neuron'],
+    ['co-activation', 'feature-visualization'],
+    ['inspecting-activations'],
+  ),
+  c(
+    'co-activation',
+    'Co-activation and correlation',
+    'Two units co-activate when they are active on the same examples; their Pearson correlation says how close their values come to a straight line. Neither says that the units do the same job, and correlation is undefined for a unit that never changes.',
+    ['activation-inspection'],
+    ['ablation'],
+    ['inspecting-activations'],
+  ),
+  c(
+    'feature-visualization',
+    'Feature visualization',
+    'Searching for an input that makes a unit large, usually by gradient ascent on the input with the weights fixed and some limit on the input. The result can lie far from any real data.',
+    ['gradient'],
+    ['activation-inspection', 'saliency'],
+    ['feature-visualization'],
+  ),
+  c(
+    'ablation',
+    'Ablation',
+    'Replacing a unit or an input with something uninformative, such as zero or its mean, and measuring the change. Removing one part at a time misses parts that can stand in for each other.',
+    ['neuron'],
+    ['co-activation', 'faithfulness'],
+    ['ablation'],
+  ),
+  c(
+    'attribution',
+    'Input attribution',
+    'Assigning each input a number for its share in one particular output of one particular network. Different methods answer different questions and can disagree.',
+    ['gradient'],
+    ['integrated-gradients', 'saliency', 'ablation'],
+    ['attribution'],
+  ),
+  c(
+    'integrated-gradients',
+    'Integrated gradients',
+    "An attribution method that averages the gradient along the straight line from a baseline $x'$ to the input $x$ and multiplies by $x - x'$. Its attributions add up to $F(x) - F(x')$.",
+    ['attribution'],
+    ['saliency'],
+    ['attribution'],
+  ),
+  c(
+    'saliency',
+    'Saliency',
+    'A map of how strongly each input affects an output according to some rule, often the size of the gradient. A map that looks sensible is not thereby shown to reflect what the model learned.',
+    ['gradient'],
+    ['attribution', 'feature-visualization', 'saturation'],
+    ['attribution'],
+  ),
+  c(
+    'faithfulness',
+    'Faithfulness',
+    'How well an explanation reflects the computation that actually produced an output, as opposed to how convincing it looks to a person. It has to be tested; attention weights do not have it automatically.',
+    ['attribution', 'attention'],
+    ['ablation'],
+    ['attention-is-not-explanation'],
+  ),
+];

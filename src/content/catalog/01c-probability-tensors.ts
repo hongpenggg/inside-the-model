@@ -1,0 +1,48 @@
+import type { Topic } from '../types';
+
+export const topics: Topic[] = [
+  {
+    slug: 'softmax',
+    title: 'Probability and softmax',
+    summary: 'Turn scores into probabilities, control their spread and compute them safely.',
+    aliases: [
+      'logits',
+      'temperature',
+      'log probability',
+      'entropy',
+      'probability distribution',
+      'logsumexp',
+      'numerical stability',
+    ],
+    category: 'Mathematical foundations',
+    difficulty: 'foundation',
+    minutes: 14,
+    playground: { path: '/playground/tensors', labId: 'softmax' },
+    prerequisites: ['vectors'],
+    related: ['tensors'],
+  },
+  {
+    slug: 'tensors',
+    title: 'Tensors and shapes',
+    summary: 'Axes, indexing and slicing, and why reshape is not the same as transpose.',
+    aliases: ['rank', 'axis', 'reshape', 'permute', 'transpose', 'slice', 'concatenate', 'shape'],
+    category: 'Mathematical foundations',
+    difficulty: 'foundation',
+    minutes: 14,
+    playground: { path: '/playground/tensors', labId: 'tensor-shapes' },
+    prerequisites: ['vectors'],
+    related: ['broadcasting'],
+  },
+  {
+    slug: 'broadcasting',
+    title: 'Broadcasting',
+    summary: 'How tensors of different shapes are combined, and when they cannot be.',
+    aliases: ['broadcast', 'shape mismatch', 'elementwise', 'expand'],
+    category: 'Mathematical foundations',
+    difficulty: 'foundation',
+    minutes: 10,
+    playground: { path: '/playground/tensors', labId: 'broadcasting' },
+    prerequisites: ['tensors'],
+    related: [],
+  },
+];

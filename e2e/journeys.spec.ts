@@ -85,3 +85,14 @@ test('mamba: stepping through the sequence changes the hidden state', async ({ p
   await expect(page.getByText('Step 2 of 6')).toBeVisible();
   expect(await state.innerText()).not.toBe(before);
 });
+
+test('every page credits its maker', async ({ page }) => {
+  await page.goto('/');
+  const credit = page.getByRole('link', { name: 'A personal project by hongpenggg' });
+  await expect(credit).toHaveCount(2);
+  await page.goto('/learn/attention');
+  await expect(page.locator('footer').locator(credit)).toHaveAttribute(
+    'href',
+    'https://hongpenggg.github.io',
+  );
+});

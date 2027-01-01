@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ParameterSlider } from '@/components/controls';
 import { ButtonLink } from '@/components/ui/Button';
+import { MadeBy } from '@/components/ui/MadeBy';
 import { learningPaths, playgrounds, topics } from '@/content';
 import { CATEGORIES } from '@/content/types';
 import { AttentionThreads, attentionToy } from '@/labs/transformers/AttentionThreads';
@@ -35,6 +36,9 @@ export function HomePage() {
             <ButtonLink to="/learn" size="md">
               Browse learning paths
             </ButtonLink>
+          </div>
+          <div className="mt-8">
+            <MadeBy badge />
           </div>
         </div>
         <figure className="min-w-0">

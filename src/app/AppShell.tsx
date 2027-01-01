@@ -2,6 +2,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { IconButton } from '@/components/ui/Button';
+import { MadeBy } from '@/components/ui/MadeBy';
 import { cx } from '@/lib/format';
 import { themeStore } from '@/lib/progress';
 import { useNotices, useStored } from '@/lib/storage';
@@ -148,7 +149,10 @@ export function AppShell() {
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[90rem] flex-wrap gap-x-8 gap-y-2 px-4 py-8 text-sm text-muted sm:px-8">
-          <p className="mr-auto">Every number on this site is computed in your browser.</p>
+          <div className="mr-auto space-y-2">
+            <MadeBy />
+            <p>Every number on this site is computed in your browser.</p>
+          </div>
           <Link to="/progress" className="hover:text-text">
             Your progress
           </Link>

@@ -4,6 +4,9 @@ Understand what happens inside the model: an interactive laboratory for the math
 computation behind machine learning. Everything runs in the browser, and every number shown is computed
 by the engine in `src/engine`.
 
+Live at [model-inside.vercel.app](https://model-inside.vercel.app). A personal project by
+[hongpenggg](https://hongpenggg.github.io).
+
 ## What is in it
 
 - **Foundations:** vectors, matrices, derivatives, tensors, softmax.
